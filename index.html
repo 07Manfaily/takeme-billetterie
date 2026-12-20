@@ -129,7 +129,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .seat.me:hover{background:var(--or2)}
 .gap{width:12px}
 @media(max-width:480px){.seat{width:19px;height:19px}.seats,.srow{gap:3px}}
-.screen{margin:0 auto 6px;width:70%;text-align:center;font-size:12px;color:#000;background:linear-gradient(#fff,#bbb);border-radius:4px 4px 30px 30px;padding:2px}
 .qty{display:flex;align-items:center;gap:14px}
 .qty button{width:44px;height:44px;border-radius:50%;border:1px solid #444;background:transparent;color:#fff;font-size:22px;cursor:pointer}
 .qty b{font-size:24px;min-width:30px;text-align:center}
@@ -356,8 +355,8 @@ function vMatch(id){
   const cnt=z.seat?S.sel.seats.length:S.sel.q;
   let pick='';
   if(z.seat){const sm=seatMap(m,z);let rows='';for(let i=0;i<sm.rows;i++){const L=String.fromCharCode(65+i);let r=`<div class="srow"><span>${L}</span>`;for(let j=1;j<=sm.cols;j++){const k=L+j;const t=sm.taken.has(k),me=S.sel.seats.includes(k);r+=`<button class="seat${t?' taken':''}${me?' me':''}" data-s="${k}" ${t?'disabled':''} aria-label="Siège ${k}${t?' occupé':''}"></button>`;if(j===Math.ceil(sm.cols/2))r+='<span class="gap"></span>'}rows+=r+`<span>${L}</span></div>`}
-    pick=`<h3 style="margin:22px 0 4px">Choisissez vos sièges · ${z.n}</h3><p class="small mute" style="margin:0">Jusqu'à 8 sièges. L'écran géant est en haut.</p>
-    <div class="screen">ÉCRAN GÉANT</div><div class="seats">${rows}</div>
+    pick=`<h3 style="margin:22px 0 4px">Choisissez vos sièges · ${z.n}</h3><p class="small mute" style="margin:0">Jusqu'à 8 sièges.</p>
+    <div class="seats">${rows}</div>
     <div class="legend"><span style="--c:#3a3a3a">Libre</span><span style="--c:var(--or)">Votre choix</span><span style="--c:#1f1f1f">Occupé</span></div>`}
   else pick=`<h3 style="margin:22px 0 10px">Nombre de billets · ${z.n}</h3><div class="qty"><button data-q="-1" aria-label="Moins">−</button><b>${S.sel.q}</b><button data-q="1" aria-label="Plus">+</button><span class="mute small">Placement libre dans la zone</span></div>`;
   const svgZ=(zid,el,tx,ty,lab)=>{const zz=Z.find(x=>x.id===zid);const full=left(m,zz)<=0;return `<g class="z${S.sel.z===zid?' sel':''}${full?' full':''}" data-z="${zid}" fill="${zz.c}" role="button" tabindex="0" aria-label="${zz.n}">${el}</g><text x="${tx}" y="${ty}" text-anchor="middle" font-size="15" font-weight="700" fill="#000">${lab}</text><text x="${tx}" y="${ty+17}" text-anchor="middle" font-size="12" fill="#000">${fcfa(zz.p)}</text>`};
@@ -378,7 +377,7 @@ function vMatch(id){
           ${svgZ('cen','<rect x="200" y="84" width="200" height="56" rx="10"/>',300,108,'CENTRALE')}
           ${svgZ('pel','<path d="M22 140 L180 140 L200 160 L400 160 L420 140 L578 140 L578 340 L22 340 Z"/>',300,240,'PELOUSE FAN ZONE')}
           <rect x="120" y="352" width="360" height="50" rx="6" fill="#fff"/>
-          <text x="300" y="383" text-anchor="middle" font-size="16" font-weight="700" fill="#000">ÉCRAN GÉANT 60 m²</text>
+          <text x="300" y="383" text-anchor="middle" font-size="16" font-weight="700" fill="#000">ÉCRAN GÉANT</text>
           <rect x="30" y="356" width="70" height="42" rx="6" fill="#2a2a2a"/><text x="65" y="381" text-anchor="middle" font-size="11" fill="#bbb">Food court</text>
           <rect x="500" y="356" width="70" height="42" rx="6" fill="#2a2a2a"/><text x="535" y="381" text-anchor="middle" font-size="11" fill="#bbb">Scène</text>
         </svg>
