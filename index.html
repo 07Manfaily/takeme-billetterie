@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TakeME billetterie</title>
+<meta name="claude:search" content="Maquette web cliquable d'une billetterie en ligne pour une fan zone de football où les matchs sont projetés sur écran géant. On choisit un match, une tribune et des places sur un plan du stade, on paie par mobile money et on reçoit un billet avec QR code. Inclut un espace organisateur avec ventes, remplissage et contrôle des billets. Style noir et orange, proche d'une plateforme de billetterie événementielle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--bg2:#141414;--bg3:#1e1e1e;--line:#2a2a2a;--ink:#fff;--mute:#a8a8a8;--or:#ff6b00;--or2:#ff8c00;--gr:#1c6b3a;--gr2:#2fa860;--red:#e5484d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Outfit',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.bb{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,7vw,84px)}h2{font-size:clamp(32px,4vw,48px)}h3{font-size:26px}
+a{color:inherit}
+button,input,select{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--or);color:#000;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--or2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid #444}
+.btn.ghost:hover{border-color:var(--or);color:var(--or)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.demo{font-size:13px;color:#777}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font-family:'Bebas Neue';font-size:30px;letter-spacing:.03em;font-weight:400}
+.logo b span{color:var(--or)}
+.logo i{font-style:normal;font-size:12px;color:var(--mute);line-height:1.1;border-left:1px solid #333;padding-left:10px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{padding:10px 14px;border-radius:999px;text-decoration:none;color:#ccc;font-weight:500;font-size:15px}
+nav a.on,nav a:hover{color:#000;background:var(--or)}
+.cartb{position:relative}
+.cartb em{position:absolute;top:2px;right:2px;background:var(--gr2);color:#fff;font-style:normal;font-size:11px;border-radius:9px;padding:0 5px}
+@media(max-width:720px){.logo i{display:none}nav a{padding:8px 10px;font-size:14px}header .wrap{gap:8px}}
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 80% at 80% 0%,#3a1700 0%,#0a0a0a 60%);border-bottom:1px solid var(--line);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding-top:48px;padding-bottom:48px}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--or);border:1px solid rgba(255,107,0,.4);border-radius:999px;padding:4px 14px;margin-bottom:16px}
+.hero h1 span{color:var(--or)}
+.hero p{font-size:18px;color:#ccc;max-width:520px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.stats div b{display:block;font-family:'Bebas Neue';font-size:38px;font-weight:400;color:var(--or);line-height:1}
+.stats div{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+/* next match card */
+.next{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 30px 80px rgba(255,107,0,.12)}
+.next .top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.live{color:#000;background:var(--or);font-weight:700;border-radius:6px;padding:2px 8px;font-size:12px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:22px 0;text-align:center}
+.vs .bb{font-size:30px}
+.vs .x{font-family:'Bebas Neue';font-size:22px;color:var(--mute)}
+.flag{width:64px;height:44px;border-radius:6px;margin:0 auto 8px;overflow:hidden;display:flex;box-shadow:0 0 0 1px #333}
+.flag.h{flex-direction:column}
+.flag i{flex:1}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.cd div{background:var(--bg3);border-radius:12px;padding:10px 4px}
+.cd b{display:block;font-family:'Bebas Neue';font-size:34px;font-weight:400;line-height:1}
+.cd span{font-size:12px;color:var(--mute)}
+/* sections */
+section{padding:56px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #333;background:transparent;color:#ccc;cursor:pointer}
+.chip.on{background:#fff;color:#000;border-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.mc{background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.mc:hover{border-color:var(--or);transform:translateY(-3px)}
+.mc .band{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--bg3);font-size:14px}
+.mc .band b{color:var(--or);font-weight:600}
+.mc .body{padding:16px;flex:1;display:flex;flex-direction:column;gap:14px}
+.mc .vs{margin:4px 0}
+.mc .vs .bb{font-size:22px}
+.mc .flag{width:48px;height:33px}
+.mc .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+.price{font-weight:700}.price small{font-weight:400;color:var(--mute);font-size:13px;display:block}
+.fill{height:6px;background:#2a2a2a;border-radius:3px;overflow:hidden}
+.fill i{display:block;height:100%;background:var(--or)}
+.fill.g i{background:var(--gr2)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.feat div{border-top:2px solid var(--or);padding-top:16px}
+.feat h3{margin-bottom:6px}
+.feat p{margin:0;color:var(--mute)}
+.band-or{background:var(--or);color:#000}
+.band-or .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:36px;padding-bottom:36px}
+.band-or .btn{background:#000;color:#fff}
+footer{border-top:1px solid var(--line);padding:30px 0;color:#777;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* match page */
+.crumb{font-size:14px;color:var(--mute);padding-top:24px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--or)}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:16px 0 28px;border-bottom:1px solid var(--line)}
+.mhead .vs{margin:0;gap:18px}
+.mhead .vs .bb{font-size:40px}
+.meta{display:flex;gap:22px;flex-wrap:wrap;color:#ccc;font-size:15px}
+.meta b{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.book{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding:28px 0 60px;align-items:start}
+@media(max-width:900px){.book{grid-template-columns:1fr}}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:20px}
+.stadium{width:100%;height:auto;display:block}
+.stadium .z{cursor:pointer;transition:opacity .15s}
+.stadium .z:hover{opacity:.85}
+.stadium .z.sel{stroke:#fff;stroke-width:4}
+.stadium .z.full{cursor:not-allowed;opacity:.3}
+.stadium text{font-family:'Outfit';pointer-events:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.zl{display:grid;gap:8px;margin-top:6px}
+.zr{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:transparent;color:inherit;text-align:left;cursor:pointer;width:100%}
+.zr:hover{border-color:#555}
+.zr.on{border-color:var(--or);background:rgba(255,107,0,.08)}
+.zr:disabled{opacity:.4;cursor:not-allowed}
+.zr .dot{width:14px;height:14px;border-radius:4px}
+.zr small{display:block;color:var(--mute);font-size:13px}
+.seats{display:grid;gap:5px;margin:14px 0;justify-content:center}
+.srow{display:flex;gap:5px;align-items:center}
+.srow > span{width:18px;font-size:12px;color:#777;text-align:center}
+.seat{width:24px;height:24px;border-radius:6px 6px 3px 3px;border:0;background:#3a3a3a;cursor:pointer;padding:0}
+.seat.taken{background:#1f1f1f;cursor:not-allowed}
+.seat.me{background:var(--or)}
+.seat:not(.taken):hover{background:#666}
+.seat.me:hover{background:var(--or2)}
+.gap{width:12px}
+@media(max-width:480px){.seat{width:19px;height:19px}.seats,.srow{gap:3px}}
+.screen{margin:0 auto 6px;width:70%;text-align:center;font-size:12px;color:#000;background:linear-gradient(#fff,#bbb);border-radius:4px 4px 30px 30px;padding:2px}
+.qty{display:flex;align-items:center;gap:14px}
+.qty button{width:44px;height:44px;border-radius:50%;border:1px solid #444;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.qty b{font-size:24px;min-width:30px;text-align:center}
+.sum{display:grid;gap:10px}
+.sum .l{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.sum .t{border-top:1px solid var(--line);padding-top:12px;font-size:18px;font-weight:700}
+.sum .t span:last-child{color:var(--or)}
+.sticky{position:sticky;top:86px}
+.perks{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;color:#ccc}
+.perks li::before{content:"✓";color:var(--gr2);margin-right:8px;font-weight:700}
+/* checkout */
+.co{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;padding:28px 0 60px;align-items:start}
+@media(max-width:900px){.co{grid-template-columns:1fr}}
+.steps{display:flex;gap:8px;margin:20px 0 6px;flex-wrap:wrap}
+.steps span{font-size:14px;padding:6px 14px;border-radius:999px;background:var(--bg3);color:var(--mute)}
+.steps span.on{background:var(--or);color:#000;font-weight:600}
+.steps span.ok{background:var(--gr);color:#fff}
+label{display:block;font-size:14px;color:#ccc;margin-bottom:6px}
+.in{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #333;background:var(--bg);color:#fff;font-size:16px}
+.in:focus{border-color:var(--or);outline:none}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.f2{grid-template-columns:1fr}}
+.fg{margin-bottom:14px}
+.pay{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pm{border:1.5px solid #333;border-radius:14px;padding:14px;background:transparent;color:#fff;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:84px}
+.pm.on{border-color:var(--or);background:rgba(255,107,0,.08)}
+.pm .ic{width:36px;height:24px;border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:700}
+.line-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line-item:last-child{border:0}
+.rm{background:none;border:0;color:var(--mute);cursor:pointer;text-decoration:underline;font-size:13px;padding:0}
+.rm:hover{color:var(--red)}
+.empty{text-align:center;padding:60px 20px}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.ov.open{display:flex}
+.md{background:var(--bg2);border:1px solid #333;border-radius:22px;padding:28px;max-width:420px;width:100%;text-align:center}
+.spin{width:52px;height:52px;border:4px solid #333;border-top-color:var(--or);border-radius:50%;margin:10px auto 18px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ticket */
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.tk{background:#fff;color:#111;border-radius:20px;overflow:hidden;position:relative}
+.tk .th{background:var(--bg);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+.tk .th .bb{font-size:24px}
+.tk .th .bb span{color:var(--or)}
+.tk .tb{padding:18px}
+.tk .vs .bb{font-size:24px}
+.tk .vs .x{color:#888}
+.tk .flag{width:44px;height:30px;box-shadow:0 0 0 1px #ddd}
+.tk .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:14px;margin:10px 0}
+.tk .kv b{display:block;color:#777;font-weight:400;font-size:12px}
+.tk .cut{border-top:2px dashed #ccc;margin:0 -18px;position:relative}
+.tk .cut::before,.tk .cut::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.tk .cut::before{left:-11px}.tk .cut::after{right:-11px}
+.tk .qr{display:flex;gap:16px;align-items:center;padding-top:16px}
+.tk .qr svg{width:110px;height:110px;flex:none}
+.tk code{font-size:15px;font-weight:700;letter-spacing:.05em}
+.tk.used{opacity:.55}
+.badge{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--gr2);color:#fff}
+.badge.u{background:#777}
+.okbanner{display:flex;gap:16px;align-items:center;background:rgba(47,168,96,.12);border:1px solid var(--gr2);border-radius:18px;padding:18px 20px;margin:24px 0}
+.okbanner .c{width:44px;height:44px;border-radius:50%;background:var(--gr2);display:grid;place-items:center;font-size:24px;flex:none}
+/* admin */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi b{display:block;font-family:'Bebas Neue';font-weight:400;font-size:44px;line-height:1.1}
+.kpi.o{background:var(--or);color:#000;border-color:var(--or)}
+.kpi.o span{color:#3a1a00}
+.kpi small{font-size:13px;color:var(--gr2)}
+.kpi.o small{color:#000}
+.adm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;padding-bottom:60px}
+@media(max-width:900px){.adm{grid-template-columns:1fr}}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 52px;gap:12px;align-items:center;font-size:14px}
+.bar .fill{height:12px;border-radius:6px}
+.bar b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500}
+.scroll{overflow-x:auto}
+.res{margin-top:14px;padding:16px;border-radius:14px;font-weight:600;display:none}
+.res.ok{display:block;background:rgba(47,168,96,.15);border:1px solid var(--gr2)}
+.res.ko{display:block;background:rgba(229,72,77,.12);border:1px solid var(--red)}
+.res.wa{display:block;background:rgba(255,140,0,.12);border:1px solid var(--or2)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:#fff;color:#000;padding:12px 20px;border-radius:999px;font-weight:600;z-index:60;transition:transform .25s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#accueil"><b>TAKE<span>ME</span></b><i>Fan zone officielle<br>World Football Fan Festival</i></a>
+    <nav id="nav">
+      <a href="#accueil" data-v="accueil">Matchs</a>
+      <a href="#billets" data-v="billets">Mes billets</a>
+      <a href="#panier" data-v="panier" class="cartb">Panier <em id="cc" hidden>0</em></a>
+      <a href="#admin" data-v="admin">Organisateur</a>
+    </nav>
+  </div>
+</header>
+<main id="app"></main>
+<footer>
+  <div class="wrap">
+    <span>TakeME, billetterie de la fan zone du World Football Fan Festival, Abidjan.</span>
+    <span>Maquette de démonstration : matchs, prix et ventes sont fictifs.</span>
+  </div>
+</footer>
+<div class="ov" id="ov"><div class="md" id="md"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fcfa=n=>n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+' FCFA';
+
+// Équipes : drapeaux en bandes (v = vertical, h = horizontal)
+const T={
+  CIV:{n:"Côte d'Ivoire",f:['#f77f00','#fff','#009e60']},
+  SEN:{n:'Sénégal',f:['#00853f','#fdef42','#e31b23']},
+  NGA:{n:'Nigeria',f:['#008751','#fff','#008751']},
+  CMR:{n:'Cameroun',f:['#007a5e','#ce1126','#fcd116']},
+  MLI:{n:'Mali',f:['#14b53a','#fcd116','#ce1126']},
+  GHA:{n:'Ghana',f:['#ce1126','#fcd116','#006b3f'],h:1},
+  FRA:{n:'France',f:['#0055a4','#fff','#ef4135']},
+  MAR:{n:'Maroc',f:['#c1272d','#c1272d','#c1272d']},
+  BRA:{n:'Brésil',f:['#009c3b','#ffdf00','#009c3b'],h:1},
+  ARG:{n:'Argentine',f:['#74acdf','#fff','#74acdf'],h:1},
+  ESP:{n:'Espagne',f:['#aa151b','#f1bf00','#aa151b'],h:1},
+  GER:{n:'Allemagne',f:['#000','#dd0000','#ffce00'],h:1}
+};
+const flag=c=>`<div class="flag${T[c].h?' h':''}">${T[c].f.map(x=>`<i style="background:${x}"></i>`).join('')}</div>`;
+
+// Zones du stade
+const Z=[
+  {id:'vip',n:'Tribune VIP',d:'Siège numéroté, lounge, boissons offertes',p:25000,cap:60,c:'#ffd166',seat:1},
+  {id:'cen',n:'Tribune Centrale',d:'Siège numéroté face à l\'écran géant',p:10000,cap:120,c:'#ff6b00',seat:1},
+  {id:'nord',n:'Virage Nord',d:'Gradins debout, ambiance supporters',p:5000,cap:400,c:'#2fa860'},
+  {id:'sud',n:'Virage Sud',d:'Gradins debout, ambiance supporters',p:5000,cap:400,c:'#1c6b3a'},
+  {id:'pel',n:'Pelouse Fan Zone',d:'Accès libre devant l\'écran, food court',p:2000,cap:1500,c:'#5aa9e6'}
+];
+
+// Matchs (fictifs)
+const M=[
+  {id:'m1',a:'CIV',b:'SEN',d:'2027-01-16T20:00',comp:'Match amical international',hot:1,sold:{vip:41,cen:96,nord:310,sud:288,pel:1120}},
+  {id:'m2',a:'FRA',b:'ESP',d:'2027-01-18T21:00',comp:'Match amical international',sold:{vip:22,cen:51,nord:140,sud:122,pel:610}},
+  {id:'m3',a:'NGA',b:'CMR',d:'2027-01-22T18:00',comp:'Choc africain',sold:{vip:12,cen:44,nord:95,sud:110,pel:480}},
+  {id:'m4',a:'BRA',b:'ARG',d:'2027-01-25T23:00',comp:'Superclásico',hot:1,sold:{vip:58,cen:117,nord:392,sud:400,pel:1310}},
+  {id:'m5',a:'MAR',b:'GHA',d:'2027-01-29T19:00',comp:'Choc africain',sold:{vip:5,cen:20,nord:60,sud:48,pel:230}},
+  {id:'m6',a:'MLI',b:'GER',d:'2027-02-02T20:00',comp:'Match amical international',sold:{vip:2,cen:9,nord:30,sud:26,pel:140}}
+];
+const mById=id=>M.find(m=>m.id===id);
+const D=s=>{const [dt,tm]=s.split('T');const [y,mo,da]=dt.split('-').map(Number);const [h,mi]=tm.split(':').map(Number);return new Date(y,mo-1,da,h,mi)};
+const dLong=s=>D(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const dShort=s=>D(s).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+const hh=s=>s.split('T')[1].replace(':','h');
+const left=(m,z)=>z.cap-(m.sold[z.id]||0);
+const totCap=Z.reduce((a,z)=>a+z.cap,0);
+const totSold=m=>Z.reduce((a,z)=>a+(m.sold[z.id]||0),0);
+const minP=Math.min(...Z.map(z=>z.p));
+
+// Sièges occupés générés de façon stable
+const rnd=seed=>{let x=0;for(const c of seed)x=(x*31+c.charCodeAt(0))>>>0;return()=>((x=(x*1103515245+12345)>>>0)/4294967296)};
+const seatMap=(m,z)=>{const rows=z.id==='vip'?5:8,cols=z.id==='vip'?12:15;const r=rnd(m.id+z.id);const ratio=(m.sold[z.id]||0)/z.cap;const taken=new Set();for(let i=0;i<rows;i++)for(let j=0;j<cols;j++)if(r()<ratio)taken.add(String.fromCharCode(65+i)+(j+1));return{rows,cols,taken}};
+
+// État
+let S={cart:[],tickets:[],used:[],sel:null};
+const save=()=>{try{localStorage.setItem('takeme',JSON.stringify({cart:S.cart,tickets:S.tickets,used:S.used}))}catch(e){}};
+try{const d=JSON.parse(localStorage.getItem('takeme')||'null');if(d){S.cart=d.cart||[];S.tickets=d.tickets||[];S.used=d.used||[]}}catch(e){}
+
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)};
+const badge=()=>{const n=S.cart.reduce((a,i)=>a+i.q,0);const e=$('#cc');e.hidden=!n;e.textContent=n};
+
+// ---------- Vues ----------
+const mcard=m=>{const p=totSold(m)/totCap;return `<article class="mc">
+  <div class="band"><span>${esc(dShort(m.d))} · ${hh(m.d)}</span>${m.hot?'<b>Très demandé</b>':`<span class="mute">${esc(m.comp)}</span>`}</div>
+  <div class="body">
+    <div class="vs"><div>${flag(m.a)}<div class="bb">${T[m.a].n}</div></div><div class="x">VS</div><div>${flag(m.b)}<div class="bb">${T[m.b].n}</div></div></div>
+    <div><div class="fill"><i style="width:${Math.round(p*100)}%"></i></div><div class="small mute" style="margin-top:6px">${Math.round(p*100)} % des places vendues</div></div>
+    <div class="foot"><div class="price"><small>À partir de</small>${fcfa(minP)}</div><a class="btn" href="#match-${m.id}">Réserver</a></div>
+  </div></article>`};
+
+let filt='tous';
+function vAccueil(){
+  const n=M[0];
+  return `<div class="hero"><div class="wrap">
+    <div>
+      <span class="tag">Abidjan · Fan zone sur écran géant</span>
+      <h1>Vivez chaque match <span>comme au stade</span></h1>
+      <p>Réservez votre place dans la fan zone du World Football Fan Festival : écran géant, tribunes, son de stade, concerts et food court. Billet électronique en 2 minutes, paiement par mobile money.</p>
+      <div class="cta"><a class="btn" href="#match-${n.id}">Réserver le prochain match</a><a class="btn ghost" href="#matchs">Voir le calendrier</a></div>
+      <div class="stats"><div><b>2 480</b>places par match</div><div><b>5</b>zones au choix</div><div><b>${M.length}</b>matchs à l'affiche</div></div>
+    </div>
+    <div class="next">
+      <div class="top"><span>Prochain match · ${esc(dLong(n.d))}</span><span class="live">${hh(n.d)}</span></div>
+      <div class="vs"><div>${flag(n.a)}<div class="bb">${T[n.a].n}</div></div><div class="x">VS</div><div>${flag(n.b)}<div class="bb">${T[n.b].n}</div></div></div>
+      <div class="cd" id="cd"></div>
+      <div class="zl" style="margin-top:18px">${Z.slice(0,3).map(z=>`<a class="zr" style="text-decoration:none" href="#match-${n.id}"><span class="dot" style="background:${z.c}"></span><span>${z.n}<small>${left(n,z)} places restantes</small></span><b>${fcfa(z.p)}</b></a>`).join('')}</div>
+    </div>
+  </div></div>
+  <section id="matchs"><div class="wrap">
+    <div class="sh"><div><h2>Matchs à l'affiche</h2><p class="mute" style="margin:6px 0 0">Tous les matchs sont projetés en direct sur l'écran géant de la fan zone.</p></div>
+      <div class="chips">${[['tous','Tous'],['afr','Équipes africaines'],['hot','Très demandés']].map(([k,l])=>`<button class="chip${filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div></div>
+    <div class="grid">${M.filter(m=>filt==='tous'||(filt==='hot'&&m.hot)||(filt==='afr'&&['CIV','SEN','NGA','CMR','MLI','GHA','MAR'].some(c=>c===m.a||c===m.b))).map(mcard).join('')}</div>
+    <p class="demo" style="margin-top:14px">Calendrier et affiches de démonstration.</p>
+  </div></section>
+  <section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+    <h2 style="margin-bottom:28px">Comment ça marche</h2>
+    <div class="feat">
+      <div><h3>1. Choisissez un match</h3><p>Parcourez le calendrier et ouvrez le match qui vous intéresse.</p></div>
+      <div><h3>2. Placez-vous sur le plan</h3><p>VIP, Tribune Centrale, Virages ou Pelouse : cliquez sur la zone et vos sièges.</p></div>
+      <div><h3>3. Payez en mobile money</h3><p>Orange Money, MTN MoMo, Moov Money, Wave ou carte bancaire.</p></div>
+      <div><h3>4. Présentez votre QR code</h3><p>Le billet arrive dans « Mes billets » et par SMS. Scanné à l'entrée.</p></div>
+    </div>
+  </div></section>
+  <div class="band-or"><div class="wrap"><h2>Groupes, entreprises, partenaires ?</h2><a class="btn" href="https://07manfaily.github.io/wfff/">Découvrir le festival</a></div></div>`;
+}
+
+function vMatch(id){
+  const m=mById(id);if(!m)return vAccueil();
+  if(!S.sel||S.sel.m!==id){const z=Z.find(z=>left(m,z)>0)||Z[0];S.sel={m:id,z:z.id,q:1,seats:[]}}
+  const z=Z.find(x=>x.id===S.sel.z);
+  const cnt=z.seat?S.sel.seats.length:S.sel.q;
+  let pick='';
+  if(z.seat){const sm=seatMap(m,z);let rows='';for(let i=0;i<sm.rows;i++){const L=String.fromCharCode(65+i);let r=`<div class="srow"><span>${L}</span>`;for(let j=1;j<=sm.cols;j++){const k=L+j;const t=sm.taken.has(k),me=S.sel.seats.includes(k);r+=`<button class="seat${t?' taken':''}${me?' me':''}" data-s="${k}" ${t?'disabled':''} aria-label="Siège ${k}${t?' occupé':''}"></button>`;if(j===Math.ceil(sm.cols/2))r+='<span class="gap"></span>'}rows+=r+`<span>${L}</span></div>`}
+    pick=`<h3 style="margin:22px 0 4px">Choisissez vos sièges · ${z.n}</h3><p class="small mute" style="margin:0">Jusqu'à 8 sièges. L'écran géant est en haut.</p>
+    <div class="screen">ÉCRAN GÉANT</div><div class="seats">${rows}</div>
+    <div class="legend"><span style="--c:#3a3a3a">Libre</span><span style="--c:var(--or)">Votre choix</span><span style="--c:#1f1f1f">Occupé</span></div>`}
+  else pick=`<h3 style="margin:22px 0 10px">Nombre de billets · ${z.n}</h3><div class="qty"><button data-q="-1" aria-label="Moins">−</button><b>${S.sel.q}</b><button data-q="1" aria-label="Plus">+</button><span class="mute small">Placement libre dans la zone</span></div>`;
+  const svgZ=(zid,el,tx,ty,lab)=>{const zz=Z.find(x=>x.id===zid);const full=left(m,zz)<=0;return `<g class="z${S.sel.z===zid?' sel':''}${full?' full':''}" data-z="${zid}" fill="${zz.c}" role="button" tabindex="0" aria-label="${zz.n}">${el}</g><text x="${tx}" y="${ty}" text-anchor="middle" font-size="15" font-weight="700" fill="#000">${lab}</text><text x="${tx}" y="${ty+17}" text-anchor="middle" font-size="12" fill="#000">${fcfa(zz.p)}</text>`};
+  return `<div class="wrap">
+    <div class="crumb"><a href="#accueil">Matchs</a> / ${T[m.a].n} – ${T[m.b].n}</div>
+    <div class="mhead">
+      <div class="vs"><div>${flag(m.a)}<div class="bb">${T[m.a].n}</div></div><div class="x">VS</div><div>${flag(m.b)}<div class="bb">${T[m.b].n}</div></div></div>
+      <div class="meta"><div><b>Date</b>${esc(dLong(m.d))}</div><div><b>Coup d'envoi</b>${hh(m.d)} · ouverture des portes 2 h avant</div><div><b>Lieu</b>Fan zone WFFF, Abidjan</div></div>
+    </div>
+    <div class="book">
+      <div class="panel">
+        <h3>Plan de la fan zone</h3><p class="small mute" style="margin:2px 0 12px">Cliquez sur une zone pour la sélectionner.</p>
+        <svg class="stadium" viewBox="0 0 600 420" aria-label="Plan du stade">
+          <rect x="4" y="4" width="592" height="412" rx="40" fill="#151515" stroke="#2a2a2a"/>
+          ${svgZ('vip','<rect x="200" y="18" width="200" height="56" rx="10"/>',300,42,'VIP')}
+          ${svgZ('nord','<path d="M22 60 Q22 20 70 20 L180 20 L180 120 L22 120 Z"/>',100,70,'VIRAGE NORD')}
+          ${svgZ('sud','<path d="M578 60 Q578 20 530 20 L420 20 L420 120 L578 120 Z"/>',500,70,'VIRAGE SUD')}
+          ${svgZ('cen','<rect x="200" y="84" width="200" height="56" rx="10"/>',300,108,'CENTRALE')}
+          ${svgZ('pel','<path d="M22 140 L180 140 L200 160 L400 160 L420 140 L578 140 L578 340 L22 340 Z"/>',300,240,'PELOUSE FAN ZONE')}
+          <rect x="120" y="352" width="360" height="50" rx="6" fill="#fff"/>
+          <text x="300" y="383" text-anchor="middle" font-size="16" font-weight="700" fill="#000">ÉCRAN GÉANT 60 m²</text>
+          <rect x="30" y="356" width="70" height="42" rx="6" fill="#2a2a2a"/><text x="65" y="381" text-anchor="middle" font-size="11" fill="#bbb">Food court</text>
+          <rect x="500" y="356" width="70" height="42" rx="6" fill="#2a2a2a"/><text x="535" y="381" text-anchor="middle" font-size="11" fill="#bbb">Scène</text>
+        </svg>
+        ${pick}
+      </div>
+      <div class="sticky">
+        <div class="panel">
+          <h3 style="margin-bottom:10px">Zones et tarifs</h3>
+          <div class="zl">${Z.map(x=>{const l=left(m,x);return `<button class="zr${S.sel.z===x.id?' on':''}" data-z="${x.id}" ${l<=0?'disabled':''}><span class="dot" style="background:${x.c}"></span><span>${x.n}<small>${l<=0?'Complet':l<30?`Plus que ${l} places`:`${l} places restantes`} · ${esc(x.d)}</small></span><b>${fcfa(x.p)}</b></button>`}).join('')}</div>
+          <div class="sum" style="margin-top:18px">
+            <div class="l"><span>${z.n} × ${cnt}</span><span>${fcfa(z.p*cnt)}</span></div>
+            ${z.seat&&cnt?`<div class="l small mute"><span>Sièges</span><span>${S.sel.seats.join(', ')}</span></div>`:''}
+            <div class="l small mute"><span>Frais de service</span><span>${fcfa(cnt?200*cnt:0)}</span></div>
+            <div class="l t"><span>Total</span><span>${fcfa((z.p+200)*cnt)}</span></div>
+            <button class="btn" id="add" ${cnt?'':'disabled'}>Ajouter au panier</button>
+          </div>
+          <ul class="perks" style="margin-top:16px"><li>Billet électronique avec QR code</li><li>Remboursé si le match est annulé</li><li>Accès aux concerts d'après-match</li></ul>
+        </div>
+      </div>
+    </div></div>`;
+}
+
+let step=1,pay='om';
+const PM=[{id:'om',n:'Orange Money',c:'#ff7900',t:'OM'},{id:'mtn',n:'MTN MoMo',c:'#ffcb05',t:'MTN'},{id:'moov',n:'Moov Money',c:'#0066b3',t:'MOOV'},{id:'wave',n:'Wave',c:'#1dc8ff',t:'W'},{id:'cb',n:'Carte bancaire',c:'#fff',t:'VISA'}];
+function vPanier(){
+  if(!S.cart.length)return `<div class="wrap empty"><h2>Votre panier est vide</h2><p class="mute">Choisissez un match pour réserver vos places.</p><a class="btn" href="#accueil">Voir les matchs</a></div>`;
+  const tot=S.cart.reduce((a,i)=>a+(i.p+200)*i.q,0);
+  const items=S.cart.map((i,k)=>{const m=mById(i.m);return `<div class="line-item"><div><b>${T[m.a].n} – ${T[m.b].n}</b><div class="small mute">${esc(dShort(m.d))} · ${hh(m.d)} · ${esc(i.zn)} × ${i.q}${i.seats.length?' · Sièges '+esc(i.seats.join(', ')):''}</div><button class="rm" data-rm="${k}">Retirer</button></div><b style="white-space:nowrap">${fcfa((i.p+200)*i.q)}</b></div>`}).join('');
+  const sp=['Coordonnées','Paiement','Confirmation'];
+  return `<div class="wrap">
+    <div class="steps">${sp.map((s,i)=>`<span class="${i+1===step?'on':i+1<step?'ok':''}">${i+1}. ${s}</span>`).join('')}</div>
+    <div class="co">
+      <form class="panel" id="cof" novalidate>
+      ${step===1?`<h3 style="margin-bottom:14px">Vos coordonnées</h3>
+        <div class="f2"><div class="fg"><label for="fn">Prénom</label><input class="in" id="fn" required placeholder="Aya"></div><div class="fg"><label for="ln">Nom</label><input class="in" id="ln" required placeholder="Kouassi"></div></div>
+        <div class="fg"><label for="ph">Téléphone (pour recevoir le billet par SMS)</label><input class="in" id="ph" type="tel" required placeholder="07 00 00 00 00"></div>
+        <div class="fg"><label for="em">E-mail (facultatif)</label><input class="in" id="em" type="email" placeholder="aya@exemple.ci"></div>
+        <button class="btn" type="submit">Continuer vers le paiement</button>`
+      :`<h3 style="margin-bottom:14px">Moyen de paiement</h3>
+        <div class="pay">${PM.map(p=>`<button type="button" class="pm${pay===p.id?' on':''}" data-pm="${p.id}"><span class="ic" style="background:${p.c};color:#000">${p.t}</span>${p.n}</button>`).join('')}</div>
+        ${pay==='cb'?`<div class="fg" style="margin-top:16px"><label for="cn">Numéro de carte</label><input class="in" id="cn" inputmode="numeric" placeholder="4242 4242 4242 4242"></div><div class="f2"><div class="fg"><label for="ce">Expiration</label><input class="in" id="ce" placeholder="MM/AA"></div><div class="fg"><label for="cv">CVC</label><input class="in" id="cv" inputmode="numeric" placeholder="123"></div></div>`
+        :`<div class="fg" style="margin-top:16px"><label for="pp">Numéro ${esc(PM.find(p=>p.id===pay).n)}</label><input class="in" id="pp" type="tel" placeholder="07 00 00 00 00"></div><p class="small mute">Vous recevrez une demande de validation sur votre téléphone.</p>`}
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" id="back">Retour</button><button class="btn" type="submit">Payer ${fcfa(tot)}</button></div>
+        <p class="demo">Paiement simulé, aucun débit réel.</p>`}
+      </form>
+      <div class="panel sticky"><h3 style="margin-bottom:6px">Récapitulatif</h3>${items}<div class="sum" style="margin-top:10px"><div class="l t"><span>Total</span><span>${fcfa(tot)}</span></div></div></div>
+    </div></div>`;
+}
+
+const qr=code=>{const r=rnd(code),n=21;let c='';const fin=(x,y)=>(x<7&&y<7)||(x>=n-7&&y<7)||(x<7&&y>=n-7);for(let y=0;y<n;y++)for(let x=0;x<n;x++){if(fin(x,y))continue;if(r()<.5)c+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}const f=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;return `<svg viewBox="-1 -1 23 23" aria-label="QR code"><rect x="-1" y="-1" width="23" height="23" fill="#fff"/><g fill="#000">${c}${f(0,0)}${f(n-7,0)}${f(0,n-7)}</g></svg>`};
+const ticket=t=>{const m=mById(t.m);const u=S.used.includes(t.code);return `<div class="tk${u?' used':''}"><div class="th"><span class="bb">TAKE<span>ME</span></span>${u?'<span class="badge u">Utilisé</span>':'<span class="badge">Valide</span>'}</div><div class="tb">
+  <div class="vs" style="margin:6px 0 10px"><div>${flag(m.a)}<div class="bb">${T[m.a].n}</div></div><div class="x bb">VS</div><div>${flag(m.b)}<div class="bb">${T[m.b].n}</div></div></div>
+  <div class="kv"><div><b>Date</b>${esc(dShort(m.d))}</div><div><b>Heure</b>${hh(m.d)}</div><div><b>Portes</b>${hh(m.d).replace(/^\d+/,h=>String(+h-2).padStart(2,'0'))}</div></div>
+  <div class="kv"><div style="grid-column:span 2"><b>Zone</b>${esc(t.zn)}</div><div><b>Place</b>${esc(t.seat||'Libre')}</div></div>
+  <div class="cut"></div>
+  <div class="qr">${qr(t.code)}<div><div class="small" style="color:#777">Titulaire</div><b>${esc(t.name)}</b><div class="small" style="color:#777;margin-top:8px">Code billet</div><code>${esc(t.code)}</code></div></div>
+  </div></div>`};
+
+function vBillets(fresh){
+  const list=fresh?S.tickets.filter(t=>t.order===fresh):S.tickets;
+  return `<div class="wrap" style="padding-bottom:60px">
+    ${fresh?`<div class="okbanner"><div class="c">✓</div><div><b>Paiement confirmé, vos billets sont prêts.</b><div class="small mute">Un SMS avec le lien de vos billets a été envoyé (simulation). Présentez le QR code à l'entrée de la fan zone.</div></div></div>`:''}
+    <div class="sh" style="margin-top:28px"><h2>${fresh?'Vos nouveaux billets':'Mes billets'}</h2>${fresh?'<a class="btn ghost" href="#billets">Tous mes billets</a>':''}</div>
+    ${list.length?`<div class="tickets">${list.map(ticket).join('')}</div><p class="demo" style="margin-top:14px">Astuce démo : copiez un code billet et testez-le dans l'espace Organisateur, rubrique Contrôle d'accès.</p>`:`<div class="empty"><p class="mute">Aucun billet pour l'instant.</p><a class="btn" href="#accueil">Réserver un match</a></div>`}
+  </div>`;
+}
+
+function vAdmin(){
+  const add={};S.tickets.forEach(t=>{add[t.m+t.z]=(add[t.m+t.z]||0)+1});
+  const sold=(m,z)=>(m.sold[z.id]||0)+(add[m.id+z.id]||0);
+  let nb=0,ca=0;M.forEach(m=>Z.forEach(z=>{const s=sold(m,z);nb+=s;ca+=s*z.p}));
+  const cap=totCap*M.length;
+  const zoneTot=Z.map(z=>{const s=M.reduce((a,m)=>a+sold(m,z),0);return{z,s,p:s/(z.cap*M.length)}});
+  return `<div class="wrap">
+    <div class="sh" style="margin-top:28px"><div><h2>Espace organisateur</h2><p class="mute" style="margin:4px 0 0">Ventes de la fan zone, en temps réel.</p></div><span class="demo">Chiffres de démonstration, vos achats de test s'y ajoutent.</span></div>
+    <div class="kpis">
+      <div class="kpi o"><span>Recettes billetterie</span><b>${fcfa(ca)}</b><small>+12 % sur 7 jours</small></div>
+      <div class="kpi"><span>Billets vendus</span><b>${nb.toLocaleString('fr-FR')}</b><small>${S.tickets.length} pendant cette démo</small></div>
+      <div class="kpi"><span>Taux de remplissage</span><b>${Math.round(nb/cap*100)} %</b><small>${cap.toLocaleString('fr-FR')} places au total</small></div>
+      <div class="kpi"><span>Entrées scannées</span><b>${S.used.length}</b><small>contrôle d'accès</small></div>
+    </div>
+    <div class="adm">
+      <div class="panel">
+        <h3 style="margin-bottom:16px">Remplissage par match</h3>
+        <div class="bars">${M.map(m=>{const s=Z.reduce((a,z)=>a+sold(m,z),0);const p=s/totCap;return `<div class="bar"><span>${T[m.a].n} – ${T[m.b].n}<br><span class="mute small">${esc(dShort(m.d))}</span></span><div class="fill${p>.85?'':' g'}"><i style="width:${Math.min(100,p*100).toFixed(1)}%"></i></div><b>${Math.round(p*100)} %</b></div>`}).join('')}</div>
+        <h3 style="margin:30px 0 16px">Par zone (tous matchs)</h3>
+        <div class="scroll"><table><thead><tr><th>Zone</th><th>Prix</th><th>Vendus</th><th>Remplissage</th><th>Recettes</th></tr></thead><tbody>
+        ${zoneTot.map(r=>`<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${r.z.c};margin-right:8px"></span>${r.z.n}</td><td>${fcfa(r.z.p)}</td><td>${r.s.toLocaleString('fr-FR')}</td><td>${Math.round(r.p*100)} %</td><td>${fcfa(r.s*r.z.p)}</td></tr>`).join('')}
+        </tbody></table></div>
+      </div>
+      <div style="display:grid;gap:20px;align-content:start">
+        <div class="panel">
+          <h3>Contrôle d'accès</h3><p class="small mute" style="margin:4px 0 14px">Scannez ou saisissez le code du billet à l'entrée.</p>
+          <form id="scan" novalidate><div class="fg"><label for="code">Code billet</label><input class="in" id="code" placeholder="TKM-XXXX-XXXX" autocomplete="off"></div><button class="btn" type="submit" style="width:100%">Vérifier le billet</button></form>
+          <div class="res" id="res"></div>
+        </div>
+        <div class="panel">
+          <h3 style="margin-bottom:10px">Dernières ventes</h3>
+          ${(S.tickets.length?S.tickets.slice(-5).reverse().map(t=>{const m=mById(t.m);return [t.name,`${T[m.a].n} – ${T[m.b].n}`,t.zn,t.pm]}):[['Koffi A.','Brésil – Argentine','Tribune VIP','Wave'],['Mariam D.',"Côte d'Ivoire – Sénégal",'Virage Nord','Orange Money'],['Jean-Marc K.','France – Espagne','Pelouse Fan Zone','MTN MoMo'],['Fatou S.',"Côte d'Ivoire – Sénégal",'Tribune Centrale','Wave']]).map(r=>`<div class="line-item small"><div><b>${esc(r[0])}</b><div class="mute">${esc(r[1])} · ${esc(r[2])}</div></div><span class="mute">${esc(r[3])}</span></div>`).join('')}
+        </div>
+      </div>
+    </div></div>`;
+}
+
+// ---------- Routeur ----------
+let cdT;
+function render(){
+  const h=location.hash.slice(1)||'accueil';
+  let v=h,html;
+  if(h.startsWith('match-')){html=vMatch(h.slice(6));v='accueil'}
+  else if(h.startsWith('confirmation-')){html=vBillets(h.slice(13));v='billets'}
+  else if(h==='billets')html=vBillets();
+  else if(h==='panier')html=vPanier();
+  else if(h==='admin')html=vAdmin();
+  else {html=vAccueil();v='accueil'}
+  $('#app').innerHTML=html;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  badge();
+  clearInterval(cdT);
+  if($('#cd')){const tick=()=>{let s=Math.max(0,(D(M[0].d)-new Date())/1000);const p=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),Math.floor(s%60)];$('#cd').innerHTML=p.map((x,i)=>`<div><b>${String(x).padStart(2,'0')}</b><span>${['jours','heures','min','sec'][i]}</span></div>`).join('')};tick();cdT=setInterval(tick,1000)}
+  if(h==='matchs'){const e=document.getElementById('matchs');e&&e.scrollIntoView()}
+}
+let lastH='';
+addEventListener('hashchange',()=>{const h=location.hash;if(h!=='#matchs'||!$('#matchs')){render();if(h!=='#matchs')scrollTo(0,0)}else $('#matchs').scrollIntoView();lastH=h});
+
+// ---------- Interactions ----------
+const modal=h=>{$('#md').innerHTML=h;$('#ov').classList.add('open')};
+const close=()=>$('#ov').classList.remove('open');
+let buyer={};
+const selectZone=zid=>{S.sel.z=zid;S.sel.seats=[];S.sel.q=1;render()};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-f],[data-z],[data-s],[data-q],#add,[data-rm],[data-pm],#back,#closeM');
+  if(!t)return;
+  if(t.dataset.f){filt=t.dataset.f;render();$('#matchs').scrollIntoView();return}
+  if(t.dataset.z){const m=mById(S.sel.m),z=Z.find(x=>x.id===t.dataset.z);if(left(m,z)>0)selectZone(z.id);return}
+  if(t.dataset.s){const k=t.dataset.s,a=S.sel.seats,i=a.indexOf(k);if(i>=0)a.splice(i,1);else if(a.length<8)a.push(k);else toast('8 sièges maximum par commande');render();return}
+  if(t.dataset.q){S.sel.q=Math.max(1,Math.min(10,S.sel.q+(+t.dataset.q)));render();return}
+  if(t.id==='add'){const z=Z.find(x=>x.id===S.sel.z);const q=z.seat?S.sel.seats.length:S.sel.q;S.cart.push({m:S.sel.m,z:z.id,zn:z.n,p:z.p,q,seats:[...S.sel.seats]});S.sel=null;save();step=1;toast('Ajouté au panier');location.hash='panier';return}
+  if(t.dataset.rm){S.cart.splice(+t.dataset.rm,1);save();render();return}
+  if(t.dataset.pm){pay=t.dataset.pm;render();return}
+  if(t.id==='back'){step=1;render();return}
+  if(t.id==='closeM'){close();return}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.stadium .z')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='cof'){
+    if(step===1){const fn=$('#fn').value.trim(),ln=$('#ln').value.trim(),ph=$('#ph').value.trim();if(!fn||!ln||ph.replace(/\D/g,'').length<8){toast('Renseignez prénom, nom et téléphone');return}buyer={name:fn+' '+ln.charAt(0).toUpperCase()+'.',ph};step=2;render();return}
+    const pn=PM.find(p=>p.id===pay).n;
+    modal(`<div class="spin"></div><h3>Validation ${esc(pn)}</h3><p class="mute">Confirmez le paiement sur votre téléphone…</p>`);
+    setTimeout(()=>{
+      const order='C'+Date.now().toString(36).toUpperCase();
+      const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const g=n=>Array.from({length:n},()=>A[Math.floor(Math.random()*A.length)]).join('');
+      S.cart.forEach(i=>{for(let k=0;k<i.q;k++)S.tickets.push({order,code:`TKM-${g(4)}-${g(4)}`,m:i.m,z:i.z,zn:i.zn,seat:i.seats[k]||'',name:buyer.name||'Invité',pm:pn})});
+      S.cart=[];step=1;save();
+      modal(`<div class="okbanner" style="margin:0 0 16px;justify-content:center;border:0;background:none"><div class="c">✓</div></div><h3>Paiement réussi</h3><p class="mute">Vos billets sont disponibles.</p><button class="btn" id="closeM">Voir mes billets</button>`);
+      location.hash='confirmation-'+order;
+    },1800);
+    return;
+  }
+  if(e.target.id==='scan'){
+    const c=$('#code').value.trim().toUpperCase(),r=$('#res');
+    const t=S.tickets.find(x=>x.code===c);
+    if(!c){r.className='res wa';r.textContent='Saisissez un code.';return}
+    if(!t){r.className='res ko';r.textContent='Billet inconnu : accès refusé.';return}
+    const m=mById(t.m);
+    if(S.used.includes(c)){r.className='res wa';r.textContent=`Billet déjà scanné : ${t.name}, ${t.zn}. Accès refusé.`;return}
+    S.used.push(c);save();
+    r.className='res ok';r.textContent=`Accès autorisé : ${t.name}, ${t.zn}${t.seat?' siège '+t.seat:''} · ${T[m.a].n} – ${T[m.b].n}`;
+    document.querySelectorAll('.kpi b')[3].textContent=S.used.length;
+  }
+});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+
+render();
+}
+</script>
+</body>
+</html>
