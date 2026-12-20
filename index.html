@@ -265,8 +265,8 @@ const flag=c=>`<div class="flag${T[c].h?' h':''}">${T[c].f.map(x=>`<i style="bac
 
 // Zones du stade
 const Z=[
-  {id:'vip',n:'Tribune VIP',d:'Siège numéroté, lounge, boissons offertes',p:25000,cap:60,c:'#ffd166',seat:1},
-  {id:'cen',n:'Tribune Centrale',d:'Siège numéroté face à l\'écran géant',p:10000,cap:120,c:'#ff6b00',seat:1},
+  {id:'vip',n:'Tribune VIP',d:'Lounge, boissons offertes',p:25000,cap:60,c:'#ffd166'},
+  {id:'cen',n:'Tribune Centrale',d:'Face à l\'écran géant',p:10000,cap:120,c:'#ff6b00'},
   {id:'nord',n:'Virage Nord',d:'Gradins debout, ambiance supporters',p:5000,cap:400,c:'#2fa860'},
   {id:'sud',n:'Virage Sud',d:'Gradins debout, ambiance supporters',p:5000,cap:400,c:'#1c6b3a'},
   {id:'pel',n:'Pelouse Fan Zone',d:'Accès libre devant l\'écran, food court',p:2000,cap:1500,c:'#5aa9e6'}
@@ -340,7 +340,7 @@ function vAccueil(){
     <h2 style="margin-bottom:28px">Comment ça marche</h2>
     <div class="feat">
       <div><h3>1. Choisissez un match</h3><p>Parcourez le calendrier et ouvrez le match qui vous intéresse.</p></div>
-      <div><h3>2. Placez-vous sur le plan</h3><p>VIP, Tribune Centrale, Virages ou Pelouse : cliquez sur la zone et vos sièges.</p></div>
+      <div><h3>2. Placez-vous sur le plan</h3><p>VIP, Tribune Centrale, Virages ou Pelouse : cliquez sur la zone et choisissez le nombre de billets.</p></div>
       <div><h3>3. Payez en mobile money</h3><p>Orange Money, MTN MoMo, Moov Money, Wave ou carte bancaire.</p></div>
       <div><h3>4. Présentez votre QR code</h3><p>Le billet arrive dans « Mes billets » et par SMS. Scanné à l'entrée.</p></div>
     </div>
@@ -358,7 +358,7 @@ function vMatch(id){
     pick=`<h3 style="margin:22px 0 4px">Choisissez vos sièges · ${z.n}</h3><p class="small mute" style="margin:0">Jusqu'à 8 sièges.</p>
     <div class="seats">${rows}</div>
     <div class="legend"><span style="--c:#3a3a3a">Libre</span><span style="--c:var(--or)">Votre choix</span><span style="--c:#1f1f1f">Occupé</span></div>`}
-  else pick=`<h3 style="margin:22px 0 10px">Nombre de billets · ${z.n}</h3><div class="qty"><button data-q="-1" aria-label="Moins">−</button><b>${S.sel.q}</b><button data-q="1" aria-label="Plus">+</button><span class="mute small">Placement libre dans la zone</span></div>`;
+  else pick=`<h3 style="margin:22px 0 10px">Nombre de billets · ${z.n}</h3><div class="qty"><button data-q="-1" aria-label="Moins">−</button><b>${S.sel.q}</b><button data-q="1" aria-label="Plus">+</button><span class="mute small">Placement libre dans la zone, 10 billets maximum</span></div>`;
   const svgZ=(zid,el,tx,ty,lab)=>{const zz=Z.find(x=>x.id===zid);const full=left(m,zz)<=0;return `<g class="z${S.sel.z===zid?' sel':''}${full?' full':''}" data-z="${zid}" fill="${zz.c}" role="button" tabindex="0" aria-label="${zz.n}">${el}</g><text x="${tx}" y="${ty}" text-anchor="middle" font-size="15" font-weight="700" fill="#000">${lab}</text><text x="${tx}" y="${ty+17}" text-anchor="middle" font-size="12" fill="#000">${fcfa(zz.p)}</text>`};
   return `<div class="wrap">
     <div class="crumb"><a href="#accueil">Matchs</a> / ${T[m.a].n} – ${T[m.b].n}</div>
